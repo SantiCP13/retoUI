@@ -1,0 +1,606 @@
+/* --- Variables --- */
+:root {
+    --cta-text: #ff525d;
+    --cta-hover-bg: #ff7a85;
+    --headings: #1f3f5b;
+    --white: #ffffff;
+    --footer-text: #eef0f1;
+    --body-text: #4b5862;
+    --footer-bg: #25252d;
+    --infra-bg-start: #2c2d3f;
+    --infra-bg-end: #3f4164;
+    --hero-grad-start: #ff8f70;
+    --hero-grad-end: #ff3d54;
+    
+    --fuente-titulos: 'Overpass', sans-serif;
+    --fuente-texto: 'Ubuntu', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    color: var(--body-text);
+    overflow-x: hidden;
+    font-size: 16px;
+}
+
+.contenedor {
+     max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px; /* Este es el margen de seguridad para que no toque los bordes */
+}
+
+.contenedor-grande {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    color: var(--headings);
+    line-height: 1.3;
+}
+
+a { text-decoration: none; transition: 0.3s ease; }
+ul { list-style: none; }
+
+/* --- HEADER & HERO --- */
+.cabecera-hero {
+    background: linear-gradient(135deg, var(--hero-grad-start), var(--hero-grad-end));
+    border-bottom-left-radius: 100px;
+    padding: 50px 0 150px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Patrón de círculos de fondo */
+.cabecera-hero::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -20%;
+    background: url('images/bg-pattern-intro-desktop.svg') no-repeat center;
+    background-size: contain;
+    pointer-events: none;
+}
+
+.navegacion-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px; /* Añade esto para alinear con el resto */
+}
+
+.logo { font-size: 2rem; font-weight: 700; color: var(--white); }
+
+.menu-contenido {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 60px;
+}
+
+.enlaces-principales { display: flex; gap: 35px; }
+.enlaces-principales > li > a { 
+    color: var(--white); 
+    font-weight: 500; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+    opacity: 0.8;
+}
+.enlaces-principales > li > a:hover { opacity: 1; text-decoration: underline; }
+
+/* Menús Desplegables */
+.con-desplegable { position: relative; }
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: -20px;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    min-width: 160px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: left;
+}
+.sub-menu li a { color: var(--headings); font-size: 0.9rem; display: block; padding: 5px 0; }
+.sub-menu li a:hover { font-weight: 700; }
+.con-desplegable:hover .sub-menu { display: block; }
+.con-desplegable:hover .flecha { transform: rotate(180deg); }
+.flecha {
+    width: 12px; /* Tamaño pequeño para la flecha */
+    height: auto;
+    transition: transform 0.3s ease;
+    /* La hace blanca para resaltar sobre el degradado */
+    filter: brightness(0) invert(1);
+    margin-left: 8px;
+}
+.botones-sesion { display: flex; gap: 30px; align-items: center; }
+.btn-login { color: var(--white); font-weight: 700; }
+.btn-registro {
+    background: var(--white);
+    color: var(--cta-text) !important;
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+.btn-registro:hover { background: var(--cta-hover-bg); color: var(--white) !important; }
+.hero-contenido, .grid-pie {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.hero-contenido { position: relative; z-index: 2; margin-top: 100px; }
+.hero-contenido h1 { color: var(--white); font-size: 3.8rem; margin-bottom: 20px; }
+.hero-contenido p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+
+.hero-actions { display: flex; justify-content: center; gap: 15px; }
+.btn-primario, .btn-secundario {
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    min-width: 140px;
+}
+.btn-primario { background: var(--white); color: var(--cta-text); }
+.btn-primario:hover { background: var(--cta-hover-bg); color: var(--white); }
+.btn-secundario { border: 1px solid var(--white); color: var(--white); }
+.btn-secundario:hover { background: var(--white); color: var(--cta-text); }
+
+/* --- SECCIÓN DISEÑO --- */
+.seccion-diseno {
+    padding: 150px 0;
+    position: relative;
+    overflow: hidden; /* IMPORTANTE: Corta los círculos y la imagen que sobresalgan */
+}
+
+.titulo-seccion { 
+    text-align: center; 
+    font-size: 2.5rem; 
+    margin-bottom: 100px; 
+    padding: 0 24px; /* Para que en móvil no toque los bordes */
+}
+
+.contenedor-flexible {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1400px; /* Añadido */
+    margin: 0 auto;    /* Añadido */
+    padding: 0 24px;   /* Añadido */
+}
+
+.texto-diseno {
+    flex: 1;
+    padding-right: 20px; /* Un margen pequeño y elegante */
+    padding-left: 20px;
+    z-index: 2; /* Asegura que el texto esté sobre los círculos */
+}
+.texto-diseno h3 { font-size: 1.8rem; margin-bottom: 20px; margin-top: 45px; }
+.texto-diseno p { line-height: 1.8; margin-bottom: 30px; opacity: 0.8; }
+
+.grafico-diseno {
+    flex: 1.2;        /* Le damos un poco más de peso visual que al texto */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px; /* Reducimos un poco el alto mínimo para pantallas medianas */
+}
+.circulos-decorativos {
+    position: absolute;
+    width: 800px;  /* Tamaño del círculo más grande */
+    height: 800px;
+    border-radius: 50%;
+    /* Creamos varios círculos usando sombras internas concéntricas */
+    box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.05),            /* Círculo exterior */
+        inset 0 0 0 100px transparent, 
+        inset 0 0 0 101px rgba(0, 0, 0, 0.05),  /* Círculo medio */
+        inset 0 0 0 250px transparent,
+        inset 0 0 0 251px rgba(0, 0, 0, 0.05);  /* Círculo interior */
+    
+    /* Posicionamiento: centrado respecto al área de la imagen pero desplazado a la derecha */
+    right: -400px; 
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1; /* Va detrás de la imagen y el texto */
+}
+.img-responsive-editor {
+    position: absolute;
+    max-width: none;
+    width: 110%;      /* Escala fluidamente con el contenedor */
+    right: -48%;      /* Se desplaza proporcionalmente */
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+/* --- SECCIÓN INFRAESTRUCTURA --- */
+.seccion-infraestructura {
+    background: linear-gradient(to right, var(--infra-bg-start), var(--infra-bg-end));
+    margin-top: 20px; /* Aumentamos el margen para que los teléfonos no tapen lo de arriba */
+    padding: 10px 0;
+    border-top-right-radius: 100px;
+    border-bottom-left-radius: 100px;
+    position: relative;
+    /* Eliminamos overflow: hidden para que los teléfonos puedan sobresalir por arriba */
+    overflow: visible; 
+}
+
+.seccion-infraestructura::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('images/bg-pattern-circles.svg') no-repeat;
+    background-position: -200px -400px;
+    opacity: 0.5;
+}
+
+.cuadricula-infra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 400px;
+    max-width: 1400px; /* Añadido */
+    margin: 0 auto;    /* Añadido */
+    padding: 0 24px;   /* Añadido */
+}
+.contenedor-telefonos { position: relative; }
+.img-telefonos {
+    position: absolute;
+    top: -280px; /* Esto los sube más arriba del borde azul */
+    left: -50px;
+    width: 100%;
+    max-width: 650px; /* Evita que crezcan demasiado */
+    z-index: 5;
+}
+.texto-infra h2 { color: var(--white); font-size: 2.5rem; margin-bottom: 25px; }
+.texto-infra p { color: var(--white); line-height: 2; }
+
+/* --- SECCIÓN HERRAMIENTAS --- */
+.seccion-herramientas {
+    padding: 400px 0;
+    overflow: hidden; /* Evita scroll horizontal por el círculo y el PC */
+    position: relative;
+}
+
+/* Área de la imagen (Izquierda) */
+.grafico-herramientas {
+    flex: 1.2;        /* Le damos un poco más de peso visual que al texto */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px; /* Reducimos un poco el alto mínimo para pantallas medianas */
+}
+.circulo-decorativo-gris {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background-color: #f8f8f8; 
+    border-radius: 50%;
+    left: -400px; 
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1;
+}
+
+/* La imagen del Laptop */
+.img-responsive-laptop {
+    position: absolute;
+    width: 140%;      /* Escala fluidamente */
+    max-width: none;
+    left: -50%;       /* Se sale hacia la izquierda proporcionalmente */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Área del texto (Derecha) */
+.texto-herramientas {
+    flex: 1;
+    padding-right: 20px; /* Un margen pequeño y elegante */
+    padding-left: 20px;
+    padding-left: 5%; /* Espacio entre el PC y el texto */
+}
+.texto-herramientas h3 { font-size: 1.8rem; margin-bottom: 20px; margin-top: 45px; }
+.texto-herramientas p { line-height: 1.8; opacity: 0.8; }
+
+/* --- FOOTER --- */
+.pie-pagina {
+    background: var(--footer-bg);
+    padding: 80px 0;
+    border-top-right-radius: 100px;
+    color: var(--white);
+}
+.cuadricula-pie {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1110px; /* Añadido */
+    margin: 0 auto;    /* Añadido */
+    padding: 0 24px;   /* Añadido */
+}
+.footer-logo { font-size: 2.2rem; font-weight: 700; }
+.columna-pie h4 { color: var(--white); margin-bottom: 35px; font-size: 1.1rem; }
+.columna-pie ul li { margin-bottom: 15px; }
+.columna-pie ul li a { color: var(--footer-text); opacity: 0.7; }
+.columna-pie ul li a:hover { opacity: 1; text-decoration: underline; }
+
+/* --- RESPONSIVE --- */
+.menu-checkbox, .menu-icono { display: none; }
+.menu-icono img {
+    width: 30px; /* Tamaño adecuado */
+    height: auto;
+    /* Este filtro convierte cualquier imagen oscura en BLANCO */
+    filter: brightness(0) invert(1); 
+}
+.menu-icono .cerrar {
+    width: 26px;
+}
+
+/* --- RESPONSIVE OPTIMIZADO --- */
+
+/* 1. Ajustes para Tablet y Pantallas Medianas (Laptops pequeñas) */
+@media (max-width: 1024px) {
+    .cabecera-hero {
+        padding: 40px 0 120px;
+    }
+
+    .hero-contenido h1 {
+        font-size: 3rem;
+    }
+
+    /* Sección Diseño: Imagen arriba, texto abajo */
+    .seccion-diseno .contenedor-flexible {
+        flex-direction: column-reverse; /* Imagen primero en el flujo visual */
+        text-align: center;
+        gap: 0;
+    }
+
+    .grafico-diseno {
+        min-height: 400px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .img-responsive-editor {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 500px; /* Tamaño controlado */
+        margin: 0 auto;
+    }
+
+    .circulos-decorativos {
+        display: none; /* Ocultamos los círculos CSS complejos en tablet para evitar bugs de scroll */
+    }
+
+    /* Sección Herramientas: Imagen arriba, texto abajo */
+    .seccion-herramientas {
+        padding: 100px 0;
+    }
+
+    .seccion-herramientas .contenedor-flexible {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .img-responsive-laptop {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 50px;
+    }
+
+    .circulo-decorativo-gris {
+        width: 450px;
+        height: 450px;
+        left: 50%;
+        top: -20px;
+        transform: translateX(-50%);
+    }
+
+    .texto-herramientas {
+        padding: 0;
+    }
+}
+
+/* 2. Ajustes para Móviles (Smartphones) */
+@media (max-width: 768px) {
+    /* Header & Menú */
+    .menu-icono { 
+        display: block; 
+        cursor: pointer; 
+        z-index: 100; 
+    }
+    
+    .menu-icono .cerrar { display: none; }
+    .menu-checkbox { display: none; }
+    .menu-checkbox:checked ~ .menu-icono .hamburguesa { display: none; }
+    .menu-checkbox:checked ~ .menu-icono .cerrar { display: block; }
+
+    .menu-contenido {
+        display: none;
+        position: absolute;
+        top: 100%; /* Justo debajo del logo */
+        left: 24px;
+        right: 24px;
+        background: var(--white);
+        flex-direction: column;
+        padding: 30px 24px;
+        text-align: center;
+        border-radius: 5px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        margin-left: 0;
+        z-index: 50;
+    }
+    
+    .menu-checkbox:checked ~ .menu-contenido { 
+        display: flex; 
+    }
+
+    .enlaces-principales {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .enlaces-principales > li { width: 100%; }
+    
+    .enlaces-principales > li > a { 
+        color: var(--headings); 
+        justify-content: center;
+        padding: 15px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        opacity: 1;
+    }
+
+    .enlaces-principales > li > a .flecha {
+        filter: invert(47%) sepia(85%) saturate(1900%) hue-rotate(330deg) brightness(100%) contrast(105%); /* Color rojizo */
+    }
+
+    /* Submenú en móvil */
+    .sub-menu {
+        position: static;
+        display: block; /* Opcional: dejarlos visibles o manejar con JS */
+        background: #f1f1f1;
+        width: 100%;
+        box-shadow: none;
+        padding: 15px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .botones-sesion {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 20px;
+        padding-top: 25px;
+        border-top: 1px solid #eee; 
+        gap: 15px;
+    }
+
+    .btn-login { color: var(--headings); }
+    
+    .btn-registro {
+        background: linear-gradient(to right, var(--hero-grad-start), var(--hero-grad-end));
+        color: var(--white) !important;
+        width: 180px;
+    }
+
+    /* Hero */
+    .cabecera-hero {
+        padding: 50px 0 150px;
+        border-bottom-left-radius: 80px;
+    }
+    
+    .hero-contenido h1 { font-size: 2.2rem; }
+    .hero-contenido p { font-size: 1.1rem; }
+
+     .seccion-diseno {
+        padding: 80px 0; /* Reducido de 150px */
+    }
+
+    .titulo-seccion {
+        margin-bottom: -10px; /* Reducido de 100px */
+        font-size: 1.8rem;
+    }
+
+    .texto-diseno h3 {
+        margin-top: 10px;
+    }
+    /* Sección Infraestructura (Los Teléfonos) */
+    .seccion-infraestructura {
+        margin-top: 150px;
+        padding: 220px 0 100px;
+        text-align: center;
+        border-top-right-radius: 80px;
+        border-bottom-left-radius: 80px;
+    }
+
+    .cuadricula-infra {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-telefonos {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, -45%); /* Sube la imagen a la mitad del borde */
+        width: 100%;
+    }
+
+    .img-telefonos {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 95%;
+        max-width: 380px;
+    }
+
+    .texto-infra h2 { font-size: 2.3rem; }
+     .seccion-herramientas {
+        padding: 60px 0 100px; /* Reducido drásticamente de 400px */
+    }
+
+    .grafico-herramientas {
+        min-height: auto;
+        margin-bottom: 20px;
+    }
+
+    .circulo-decorativo-gris {
+        width: 320px; /* Círculo más pequeño para móvil */
+        height: 320px;
+        top: 15%;
+    }
+
+    .img-responsive-laptop {
+        width: 120%; /* Que se desborde un poco como el original */
+        max-width: 450px;
+        margin-bottom: 0;
+    }
+
+    .texto-herramientas h3 {
+        margin-top: 20px;
+    }
+    /* Footer */
+    .cuadricula-pie {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .footer-logo { margin-bottom: 20px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .seccion-herramientas {
+        padding: 150px 0;
+    }
+    .seccion-diseno {
+        padding: 100px 0;
+    }
+}
